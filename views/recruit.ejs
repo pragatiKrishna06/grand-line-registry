@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <title>Grand Line Registry - Recruit</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body class="min-h-screen bg-base-200">
+  <div class="container mx-auto p-4 max-w-3xl">
+    <%- include("partials/navbar", { title: "Join the Crew" }) %>
+
+    <header class="mb-4">
+      <h1 class="text-3xl font-bold mb-1">Recruit Application</h1>
+      <p class="text-base-content/70">
+        Fill out the form below to request a place aboard the Thousand Sunny.
+      </p>
+    </header>
+
+    <% if (errors && errors.length) { %>
+      <div class="alert <%= errors[0].includes("successfully") ? 'alert-success' : 'alert-error' %> mb-4">
+        <ul class="list-disc ml-4">
+          <% errors.forEach(function(err) { %>
+            <li><%= err %></li>
+          <% }); %>
+        </ul>
+      </div>
+    <% } %>
+
+    <div class="card bg-base-100 shadow-xl">
+      <div class="card-body">
+        <form action="/recruit" method="POST" class="space-y-4">
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text font-semibold">Your Name</span>
+            </label>
+            <input
+              type="text"
+              name="applicantName"
+              class="input input-bordered"
+              placeholder="Straw Hat Hopeful" />
+          </div>
+
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text font-semibold">Special Skill</span>
+            </label>
+            <input
+              type="text"
+              name="skill"
+              class="input input-bordered"
+              placeholder="Swordsmanship, Cooking, Navigation..." />
+          </div>
+
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text font-semibold">Desired Role</span>
+            </label>
+            <select name="role" class="select select-bordered">
+              <option value="Select a role">Select a role</option>
+              <option value="Navigator">Navigator</option>
+              <option value="Cook">Cook</option>
+              <option value="Sniper">Sniper</option>
+              <option value="Doctor">Doctor</option>
+              <option value="Musician">Musician</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text font-semibold">Why should Luffy let you join?</span>
+            </label>
+            <textarea
+              name="message"
+              class="textarea textarea-bordered"
+              rows="4"
+              placeholder="Convince the future Pirate King..."></textarea>
+          </div>
+
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text font-semibold">Preferred Sea</span>
+            </label>
+            <div class="flex flex-col sm:flex-row flex-wrap gap-4">
+              <label class="label cursor-pointer">
+                <span class="label-text mr-2">East Blue</span>
+                <input type="radio" name="sea" value="East Blue" class="radio" />
+              </label>
+              <label class="label cursor-pointer">
+                <span class="label-text mr-2">West Blue</span>
+                <input type="radio" name="sea" value="West Blue" class="radio" />
+              </label>
+              <label class="label cursor-pointer">
+                <span class="label-text mr-2">North Blue</span>
+                <input type="radio" name="sea" value="North Blue" class="radio" />
+              </label>
+              <label class="label cursor-pointer">
+                <span class="label-text mr-2">South Blue</span>
+                <input type="radio" name="sea" value="South Blue" class="radio" />
+              </label>
+            </div>
+          </div>
+
+          <div class="form-control">
+            <label class="label cursor-pointer">
+              <span class="label-text">
+                I understand the risks of the Grand Line
+              </span>
+              <input type="checkbox" name="agreeTerms" class="checkbox checkbox-primary ml-2" />
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-full">
+            Submit Application
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
+

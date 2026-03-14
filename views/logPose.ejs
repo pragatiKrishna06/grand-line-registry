@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <title>Grand Line Registry - Log Pose</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body class="min-h-screen bg-base-200">
+  <div class="container mx-auto p-4">
+    <%- include("partials/navbar", { title: "Secret Log Pose" }) %>
+
+    <% if (log) { %>
+      <div class="alert alert-info mb-4">
+        <span><%= log %></span>
+      </div>
+    <% } %>
+
+    <section class="mb-6">
+      <h1 class="text-3xl font-bold mb-2">Destination Reached</h1>
+      <p class="text-base-content/80">
+        The Log Pose stabilizes as the Thousand Sunny arrives at the legendary island of Laugh Tale.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-semibold mb-3">Active Crew on Deck</h2>
+
+      <div class="overflow-x-auto bg-base-100 rounded-box shadow">
+        <table class="table table-zebra">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Role</th>
+              <th>Devil Fruit</th>
+              <th>Bounty</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% for (const member of crew) { %>
+              <% if (member.status === "active") { %>
+                <tr>
+                  <td class="font-semibold"><%= member.name %></td>
+                  <td><%= member.role %></td>
+                  <td><%= member.devilFruit %></td>
+                  <td><%= member.bounty.toLocaleString() %> Berries</td>
+                </tr>
+              <% } %>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

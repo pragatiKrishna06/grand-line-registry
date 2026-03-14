@@ -1,0 +1,31 @@
+{
+  "name": "grand-line-registry",
+  "version": "1.0.0",
+  "description": "One Piece-themed crew registry web app for WEB322 assignment",
+  "main": "server.js",
+  "scripts": {
+    "tw:build": "npx tailwindcss -i ./public/css/tailwind.css -o ./public/css/main.css --watch",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "express",
+    "ejs",
+    "tailwindcss",
+    "daisyui",
+    "web322",
+    "assignment"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "ejs": "^5.0.1",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.27",
+    "daisyui": "^5.5.19",
+    "postcss": "^8.5.8",
+    "tailwindcss": "^3.4.4"
+  }
+}
